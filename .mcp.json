@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hailiang-evaluate": {
+      "type": "http",
+      "url": "http://localhost:11410/mcp"
+    }
+  }
+}
