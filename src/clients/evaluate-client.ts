@@ -1,15 +1,13 @@
 import { OpenApiClient } from "./open-api-client.js";
 
-const PREFIX = "/evaluate-gateway/evaluate-core";
-
 export const API_PATHS = {
-  listClassCompare: `${PREFIX}/hailiangOpen/cqjy/listClassCompare`,
-  pageClassScoreDetail: `${PREFIX}/hailiangOpen/cqjy/pageClassScoreDetail`,
-  listBehaviour: `${PREFIX}/hailiangOpen/cqjy/listBehaviour`,
-  listHonor: `${PREFIX}/hailiangOpen/cqjy/listHonor`,
-  listRank: `${PREFIX}/hailiangOpen/cqjy/listRank`,
-  listTeacherEvaluateStatistics: `${PREFIX}/hailiangOpen/cqjy/listTeacherEvaluateStatistics`,
-  listStudentEvaluateStatistics: `${PREFIX}/hailiangOpen/cqjy/listStudentEvaluateStatistics`,
+  listClassCompare: "/hailiangOpen/cqjy/listClassCompare",
+  pageClassScoreDetail: "/hailiangOpen/cqjy/pageClassScoreDetail",
+  listBehaviour: "/hailiangOpen/cqjy/listBehaviour",
+  listHonor: "/hailiangOpen/cqjy/listHonor",
+  listRank: "/hailiangOpen/cqjy/listRank",
+  listTeacherEvaluateStatistics: "/hailiangOpen/cqjy/listTeacherEvaluateStatistics",
+  listStudentEvaluateStatistics: "/hailiangOpen/cqjy/listStudentEvaluateStatistics",
 } as const;
 
 export class EvaluateClient {

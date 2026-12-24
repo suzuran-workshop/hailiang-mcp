@@ -14,10 +14,12 @@ function envOverrides(): Record<string, unknown> {
   const overrides: Record<string, unknown> = {};
   const map: Record<string, string | undefined> = {
     GatewayBaseURL: process.env["HAILIANG_GATEWAY_BASE_URL"],
-    AppKey: process.env["HAILIANG_APP_KEY"],
+    ApiPrefix: process.env["HAILIANG_API_PREFIX"],
+    AppId: process.env["HAILIANG_APP_ID"],
     AppSecret: process.env["HAILIANG_APP_SECRET"],
-    AuthMode: process.env["HAILIANG_AUTH_MODE"],
     TokenURL: process.env["HAILIANG_TOKEN_URL"],
+    RefreshURL: process.env["HAILIANG_REFRESH_URL"],
+    SignType: process.env["HAILIANG_SIGN_TYPE"],
     LogLevel: process.env["HAILIANG_LOG_LEVEL"],
   };
   for (const [key, value] of Object.entries(map)) {
@@ -34,7 +36,7 @@ export function loadConfig(): Config {
   try {
     raw = yaml.load(readFileSync(configPath, "utf-8")) ?? {};
   } catch (err) {
-    if (!process.env["HAILIANG_APP_KEY"] || !process.env["HAILIANG_APP_SECRET"]) {
+    if (!process.env["HAILIANG_APP_ID"] || !process.env["HAILIANG_APP_SECRET"]) {
       throw new ConfigError(
         `Cannot load ${configPath}: ${err instanceof Error ? err.message : String(err)}. ` +
           "Copy .env.yml.example to .env.yml and fill in your credentials.",
