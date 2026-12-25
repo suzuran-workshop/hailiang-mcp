@@ -176,13 +176,15 @@ describe("ProfileEvaluateService", () => {
     const svc = new ProfileEvaluateService(client as never);
     const ids = Array.from({ length: 51 }, (_, i) => String(i));
     await expect(svc.listBehaviour({
+      tenantId: "7341773060719525888",
       dingdingStudentIds: ids,
       startTime: "2026-03-27",
       endTime: "2026-04-02",
     })).rejects.toThrow("学生id不能超过50个");
 
-    await svc.listRank({ dingdingClassIds: ["7014142753971154977"], displayType: 11 });
+    await svc.listRank({ tenantId: "7341773060719525888", dingdingClassIds: ["7014142753971154977"], displayType: 11 });
     await svc.listTeacherEvaluateStatistics({
+      tenantId: 7341773060719525888,
       dingdingClassIds: ["7014142753971154977"],
       startTime: "2026-03-27",
       endTime: "2026-04-02",
