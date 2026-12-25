@@ -17,6 +17,7 @@ function envOverrides(): Record<string, unknown> {
     ApiPrefix: process.env["HAILIANG_API_PREFIX"],
     AppId: process.env["HAILIANG_APP_ID"],
     AppSecret: process.env["HAILIANG_APP_SECRET"],
+    DefaultTenantId: process.env["HAILIANG_DEFAULT_TENANT_ID"],
     TokenURL: process.env["HAILIANG_TOKEN_URL"],
     RefreshURL: process.env["HAILIANG_REFRESH_URL"],
     SignType: process.env["HAILIANG_SIGN_TYPE"],

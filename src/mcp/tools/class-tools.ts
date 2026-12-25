@@ -3,7 +3,8 @@ import { z } from "zod";
 import { READ_ONLY } from "./annotations.js";
 import { gateway } from "../../gateway/gateway.js";
 
-const tenantId = z.string().min(1).describe("租户 ID（必传，需与钉钉班级所属租户一致；字符串形式避免精度丢失）");
+const tenantId = z.string().min(1).optional()
+  .describe("租户 ID（字符串，建议省略——省略时使用服务器配置的默认租户 DefaultTenantId）");
 const dingdingClassIds = z.array(z.string().min(1)).min(1)
   .describe("钉钉班级 ID 列表（去重后最多 10 个，超过会自动分批请求；同一学校、同一学年）");
 const startTime = z.string()

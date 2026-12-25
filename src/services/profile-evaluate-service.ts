@@ -11,8 +11,8 @@ import { businessError, normalizeDateRange, validateClassIds, validateStudentIds
 import { normalizeTenantId } from "./tenant.js";
 
 export interface TenantInput {
-  /** 租户 ID：字符串或数字，服务端按该租户查询数据。 */
-  tenantId: string | number;
+  /** 租户 ID：字符串或数字；省略时使用服务端配置的 DefaultTenantId。 */
+  tenantId?: string | number;
 }
 
 export interface StudentIdsRangeInput extends TenantInput {

@@ -17,6 +17,12 @@ export const ConfigSchema = z.object({
     .describe("业务接口统一前缀（默认 evaluate-gateway/evaluate-core）"),
   AppId: z.string().min(1).describe("开放平台应用 AppId（x-auth-appId）"),
   AppSecret: z.string().min(1).describe("开放平台应用密钥"),
+  /** 默认租户 ID：配置后工具可省略 tenantId 参数，Agent 无需知道租户号。 */
+  DefaultTenantId: z
+    .string()
+    .regex(/^\d+$/, "DefaultTenantId 必须为纯数字字符串")
+    .optional()
+    .describe("默认租户 ID（字符串，避免 19 位雪花 ID 精度丢失）"),
   TokenURL: z
     .string()
     .url()

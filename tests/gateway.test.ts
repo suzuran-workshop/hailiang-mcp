@@ -222,3 +222,21 @@ describe("tenantId 精度", () => {
     expect(body).toContain("7341773060719525888");
   });
 });
+
+describe("默认租户回退", () => {
+  it("省略 tenantId 时使用 DefaultTenantId", async () => {
+    const { normalizeTenantId } = await import("../src/services/tenant.js");
+    const { resetConfig, loadConfig } = await import("../src/config/index.js");
+    process.env["HAILIANG_APP_ID"] = "test-id";
+    process.env["HAILIANG_APP_SECRET"] = "test-secret";
+    process.env["HAILIANG_DEFAULT_TENANT_ID"] = "7341773060719525888";
+    resetConfig();
+    loadConfig();
+    expect(normalizeTenantId(undefined)).toBe("7341773060719525888");
+    expect(normalizeTenantId("123")).toBe("123");
+    delete process.env["HAILIANG_DEFAULT_TENANT_ID"];
+    delete process.env["HAILIANG_APP_ID"];
+    delete process.env["HAILIANG_APP_SECRET"];
+    resetConfig();
+  });
+});
