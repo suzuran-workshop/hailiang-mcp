@@ -1,5 +1,5 @@
 import { ApiError } from "../lib/errors.js";
-import { isRetryableMessage } from "../clients/open-api-client.js";
+import { isRetryableMessage, sanitizeMessage } from "../clients/open-api-client.js";
 import { chunkArray, dedupeStrings, parseTime, splitTimeRanges } from "../lib/time.js";
 
 /**

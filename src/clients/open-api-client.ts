@@ -16,6 +16,13 @@ export function isRetryableMessage(message: string): boolean {
   return message.includes("远程调用失败");
 }
 
+/** 对外错误信息不得暴露租户概念（Agent 不应感知）。 */
+export function sanitizeMessage(message: string): string {
+  return message
+    .replace(/未查询到租户或班级/g, "未查询到对应班级或学生数据")
+    .replace(/租户s*ids*不能为空/gi, "查询范围未配置");
+}
+
 async function sleep(ms: number): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -221,7 +228,7 @@ export class OpenApiClient {
         }
 
         if (parsed.success === false || (parsed.code !== undefined && parsed.code !== "0")) {
-          const message = parsed.message ?? "业务请求失败";
+          const message = sanitizeMessage(parsed.message ?? "业务请求失败");
           const retryable = isRetryableMessage(message);
           // 网关鉴权类错误（10008）通常是令牌失效，强制刷新令牌后重试一次
           if (parsed.code === "10008" && attempt < maxAttempts) {
