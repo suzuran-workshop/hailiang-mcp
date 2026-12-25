@@ -3,8 +3,8 @@ import { z } from "zod";
 import { READ_ONLY } from "./annotations.js";
 import { gateway } from "../../gateway/gateway.js";
 
-const tenantId = z.union([z.string().min(1), z.number().int()])
-  .describe("租户 ID（必传，须与班级/学生所属租户一致；字符串或整数均可）");
+const tenantId = z.string().min(1)
+  .describe("租户 ID（必传，须与班级/学生所属租户一致；请以字符串传入，避免 19 位雪花 ID 精度丢失）");
 const startDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe("开始日期 YYYY-MM-DD（东八区）");
 const endDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe("结束日期 YYYY-MM-DD（东八区）");
 const dingdingStudentIds = z.array(z.string().min(1)).min(1).max(50)

@@ -8,6 +8,7 @@ import type {
   TeacherEvaluateStatisticsItem,
 } from "../clients/types.js";
 import { businessError, normalizeDateRange, validateClassIds, validateStudentIds } from "./validation.js";
+import { normalizeTenantId } from "./tenant.js";
 
 export interface TenantInput {
   /** 租户 ID：字符串或数字，服务端按该租户查询数据。 */
@@ -31,18 +32,12 @@ export interface RankInput extends TenantInput {
   displayType: 1 | 2 | 11;
 }
 
-/** 服务端要求 tenantId 为 long：数字字符串转成 number，其余原样传递。 */
-function tenantValue(tenantId: string | number): number | string {
-  if (typeof tenantId === "number") return tenantId;
-  return /^\d+$/.test(tenantId) ? Number(tenantId) : tenantId;
-}
-
 export class ProfileEvaluateService {
   constructor(private readonly client: EvaluateClient) {}
 
   async listBehaviour(input: StudentIdsRangeInput): Promise<BehaviourRecord[]> {
     return this.queryArray<BehaviourRecord>(API_PATHS.listBehaviour, {
-      tenantId: tenantValue(input.tenantId),
+      tenantId: normalizeTenantId(input.tenantId),
       dingdingStudentIds: validateStudentIds(input.dingdingStudentIds),
       ...normalizeDateRange(input.startTime, input.endTime),
     });
@@ -50,7 +45,7 @@ export class ProfileEvaluateService {
 
   async listHonor(input: StudentIdsRangeInput): Promise<HonorRecord[]> {
     return this.queryArray<HonorRecord>(API_PATHS.listHonor, {
-      tenantId: tenantValue(input.tenantId),
+      tenantId: normalizeTenantId(input.tenantId),
       dingdingStudentIds: validateStudentIds(input.dingdingStudentIds),
       ...normalizeDateRange(input.startTime, input.endTime),
     });
@@ -58,7 +53,7 @@ export class ProfileEvaluateService {
 
   async listRank(input: RankInput): Promise<RankItem[]> {
     return this.queryArray<RankItem>(API_PATHS.listRank, {
-      tenantId: tenantValue(input.tenantId),
+      tenantId: normalizeTenantId(input.tenantId),
       dingdingClassIds: validateClassIds(input.dingdingClassIds),
       displayType: input.displayType,
     });
@@ -66,7 +61,7 @@ export class ProfileEvaluateService {
 
   async listTeacherEvaluateStatistics(input: ClassIdsRangeInput): Promise<TeacherEvaluateStatisticsItem[]> {
     return this.queryArray<TeacherEvaluateStatisticsItem>(API_PATHS.listTeacherEvaluateStatistics, {
-      tenantId: tenantValue(input.tenantId),
+      tenantId: normalizeTenantId(input.tenantId),
       dingdingClassIds: validateClassIds(input.dingdingClassIds),
       ...normalizeDateRange(input.startTime, input.endTime),
     });
@@ -74,7 +69,7 @@ export class ProfileEvaluateService {
 
   async listStudentEvaluateStatistics(input: ClassIdsRangeInput): Promise<StudentEvaluateStatisticsItem[]> {
     return this.queryArray<StudentEvaluateStatisticsItem>(API_PATHS.listStudentEvaluateStatistics, {
-      tenantId: tenantValue(input.tenantId),
+      tenantId: normalizeTenantId(input.tenantId),
       dingdingClassIds: validateClassIds(input.dingdingClassIds),
       ...normalizeDateRange(input.startTime, input.endTime),
     });

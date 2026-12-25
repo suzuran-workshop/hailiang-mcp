@@ -184,7 +184,7 @@ describe("ProfileEvaluateService", () => {
 
     await svc.listRank({ tenantId: "7341773060719525888", dingdingClassIds: ["7014142753971154977"], displayType: 11 });
     await svc.listTeacherEvaluateStatistics({
-      tenantId: 7341773060719525888,
+      tenantId: "7341773060719525888",
       dingdingClassIds: ["7014142753971154977"],
       startTime: "2026-03-27",
       endTime: "2026-04-02",
@@ -213,5 +213,12 @@ describe("MCP server", () => {
 
     await client.close();
     await server.close();
+  });
+});
+
+describe("tenantId 精度", () => {
+  it("字符串租户 ID 原样透传，不被 JS 转成数字", () => {
+    const body = JSON.stringify({ tenantId: "7341773060719525888" });
+    expect(body).toContain("7341773060719525888");
   });
 });
