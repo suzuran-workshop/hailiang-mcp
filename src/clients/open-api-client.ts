@@ -2,6 +2,7 @@ import { createHash, createHmac, randomBytes } from "node:crypto";
 import { getConfig } from "../config/index.js";
 import { ApiError, TransportError } from "../lib/errors.js";
 import { getLogger } from "../lib/logger.js";
+import { parseJsonPreservingBigInt } from "../lib/json.js";
 
 export interface ApiResponse<T = unknown> {
   success: boolean;
@@ -214,7 +215,7 @@ export class OpenApiClient {
 
         let parsed: ApiResponse<T>;
         try {
-          parsed = JSON.parse(text) as ApiResponse<T>;
+          parsed = parseJsonPreservingBigInt(text) as ApiResponse<T>;
         } catch {
           throw new TransportError(`响应不是合法 JSON: ${text.slice(0, 300)}`);
         }
