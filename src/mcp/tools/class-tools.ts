@@ -3,8 +3,6 @@ import { z } from "zod";
 import { READ_ONLY } from "./annotations.js";
 import { gateway } from "../../gateway/gateway.js";
 
-const tenantId = z.string().min(1).optional()
-  .describe("租户 ID（字符串，建议省略——省略时使用服务器配置的默认租户 DefaultTenantId）");
 const dingdingClassIds = z.array(z.string().min(1)).min(1)
   .describe("钉钉班级 ID 列表（去重后最多 10 个，超过会自动分批请求；同一学校、同一学年）");
 const startTime = z.string()
@@ -21,7 +19,7 @@ export function registerClassTools(server: McpServer): void {
   server.tool(
     "hailiang_class_compare",
     "查询优秀班级评比排行榜：按班级返回时间段内的校区初始分、维度分、总分与流动红旗数量。返回顺序与请求的班级一致；支持自动拆分超半年/跨学年与超过 10 个班级的查询",
-    { tenantId, dingdingClassIds, startTime, endTime },
+    { dingdingClassIds, startTime, endTime },
     READ_ONLY,
     async (args) => textResult(await gateway.listClassCompare(args)),
   );
@@ -30,7 +28,6 @@ export function registerClassTools(server: McpServer): void {
     "hailiang_class_score_detail",
     "查询班级加减分明细：多班级一次全局分页，按发生时间倒序 + ID 倒序返回检查维度、检查项、选项、带符号分值与加减分类型。网关自动翻页取全，无需手动分页",
     {
-      tenantId,
       dingdingClassIds,
       startTime,
       endTime,

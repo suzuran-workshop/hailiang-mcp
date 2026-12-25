@@ -68,7 +68,8 @@ LogLevel: "info"
 ## 关键约定
 
 - 统一返回 `{ success, data, error? }`；HTTP 200 不代表成功，以 `success` / `code = "0"` 为准。
-- 班级排行榜与明细：`tenantId` 服务端必传，但可在 `.env.yml` 配 `DefaultTenantId` 后由工具省略；`dingdingClassIds` 去重后最多 10 个；时间跨度 ≤ 半年；同一学年、同一学校。网关会自动拆分并合并结果。
+- 班级排行榜与明细：`dingdingClassIds` 去重后最多 10 个；时间跨度 ≤ 半年；同一学年、同一学校。网关会自动拆分并合并结果。
+- 身份/范围字段（如租户）由服务端 `.env.yml` 配置注入，**工具参数中不暴露**；Agent 只需传业务参数。
 - 学生画像与点评看板：时间 `YYYY-MM-DD`（东八区），`dingdingStudentIds` 最多 50，`dingdingClassIds` 最多 10。
 - 所有 ID 以字符串传递，避免雪花 ID 精度丢失。
 

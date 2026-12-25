@@ -224,19 +224,34 @@ describe("tenantId 精度", () => {
 });
 
 describe("默认租户回退", () => {
-  it("省略 tenantId 时使用 DefaultTenantId", async () => {
-    const { normalizeTenantId } = await import("../src/services/tenant.js");
+  it("resolveTenantId 使用服务端配置的 DefaultTenantId", async () => {
+    const { resolveTenantId } = await import("../src/services/tenant.js");
     const { resetConfig, loadConfig } = await import("../src/config/index.js");
     process.env["HAILIANG_APP_ID"] = "test-id";
     process.env["HAILIANG_APP_SECRET"] = "test-secret";
     process.env["HAILIANG_DEFAULT_TENANT_ID"] = "7341773060719525888";
     resetConfig();
     loadConfig();
-    expect(normalizeTenantId(undefined)).toBe("7341773060719525888");
-    expect(normalizeTenantId("123")).toBe("123");
+    expect(resolveTenantId(undefined)).toBe("7341773060719525888");
+    expect(resolveTenantId("123")).toBe("123");
     delete process.env["HAILIANG_DEFAULT_TENANT_ID"];
     delete process.env["HAILIANG_APP_ID"];
     delete process.env["HAILIANG_APP_SECRET"];
     resetConfig();
+  });
+});
+
+describe("MCP 工具不暴露租户概念", () => {
+  it("tools/list 的参数 schema 中不含 tenantId", async () => {
+    const server = createMcpServer();
+    const client = new Client({ name: "test", version: "1.0.0" });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
+    const tools = await client.listTools();
+    for (const tool of tools.tools) {
+      expect(Object.keys(tool.inputSchema.properties ?? {})).not.toContain("tenantId");
+    }
+    await client.close();
+    await server.close();
   });
 });

@@ -3,10 +3,10 @@ import type { EvaluateClient } from "../clients/evaluate-client.js";
 import type { ClassCompareData, ClassCompareItem, ClassScoreDetailData, ClassScoreDetailItem } from "../clients/types.js";
 import { ApiError } from "../lib/errors.js";
 import { expandClassQueries, businessError } from "./validation.js";
-import { normalizeTenantId } from "./tenant.js";
+import { resolveTenantId } from "./tenant.js";
 
 export interface ClassCompareInput {
-  /** 租户 ID；省略时使用服务端配置的 DefaultTenantId。 */
+  /** 内部字段（不对外暴露）：未提供时由服务端配置的默认租户补齐。 */
   tenantId?: string;
   dingdingClassIds: string[];
   startTime: string;
@@ -40,7 +40,7 @@ export class ClassEvaluateService {
   /** 班级排行榜：自动拆分时间跨度与班级批次，按请求班级顺序合并。 */
   async listClassCompare(input: ClassCompareInput): Promise<ClassCompareResult> {
     const queries = expandClassQueries({
-      tenantId: normalizeTenantId(input.tenantId),
+      tenantId: resolveTenantId(input.tenantId),
       dingdingClassIds: input.dingdingClassIds,
       startTime: input.startTime,
       endTime: input.endTime,
@@ -90,7 +90,7 @@ export class ClassEvaluateService {
     const startPage = Math.max(1, input.pageNum ?? 1);
     const maxPages = Math.max(1, input.maxPages ?? 100);
     const queries = expandClassQueries({
-      tenantId: normalizeTenantId(input.tenantId),
+      tenantId: resolveTenantId(input.tenantId),
       dingdingClassIds: input.dingdingClassIds,
       startTime: input.startTime,
       endTime: input.endTime,

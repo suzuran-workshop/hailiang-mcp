@@ -25,7 +25,8 @@
 ## 关键约定
 - 网关地址：`GatewayBaseURL`，默认 `https://openapi.hailiangedu.com`；接口前缀 `/evaluate-gateway/evaluate-core`。
 - 鉴权由开放平台网关统一完成，业务请求体不传 `schoolId` / `campusId` / `staffId`。
-- 班级排行榜、明细分页：`tenantId` 必传、班级去重后 ≤10、时间跨度 ≤ 半年、同学校、同学年；网关自动拆分并合并。
+- 班级排行榜、明细分页：班级去重后 ≤10、时间跨度 ≤ 半年、同学校、同学年；网关自动拆分并合并。
+- 租户 ID 只存在服务端配置（`DefaultTenantId`），工具 schema / guide / 错误信息中一律不出现 tenantId，Agent 不得感知。
 - 明细分页为多班级**全局分页**，按 `checkDate` 倒序 + 记录 ID 倒序；网关自动翻页取全。
 - 所有 ID 保持字符串，避免雪花 ID 精度丢失。
 - HTTP 200 不代表业务成功，以 `success` / `code === "0"` 为准。

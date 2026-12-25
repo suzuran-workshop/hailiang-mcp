@@ -2,10 +2,16 @@ import { ApiError } from "../lib/errors.js";
 import { isRetryableMessage } from "../clients/open-api-client.js";
 import { chunkArray, dedupeStrings, parseTime, splitTimeRanges } from "../lib/time.js";
 
-/** 把接口返回的 message 转换为带可重试标志的 ApiError。 */
+/**
+ * 把接口返回的 message 转换为带可重试标志的 ApiError。
+ * 对外错误信息中不得出现「租户」概念（Agent 不应感知），做统一脱敏。
+ */
 export function businessError(message: string, code?: string): ApiError {
   const retryable = message.includes("远程调用失败") || isRetryableMessage(message);
-  return new ApiError(message, code, retryable);
+  const sanitized = message
+    .replace(/未查询到租户或班级/g, "未查询到对应班级或学生数据")
+    .replace(/租户\s*id\s*不能为空/gi, "查询范围未配置");
+  return new ApiError(sanitized, code, retryable);
 }
 
 export interface ClassQueryInput {
